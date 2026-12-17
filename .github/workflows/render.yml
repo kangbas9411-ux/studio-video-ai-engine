@@ -1,0 +1,25 @@
+
+name: Studio Video AI Render Machine
+
+on:
+  workflow_dispatch:
+
+jobs:
+  machine-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Test render machine
+        run: |
+          echo "Studio Video AI machine is ready"
+          ffmpeg -version
+          echo "MACHINE_READY"
